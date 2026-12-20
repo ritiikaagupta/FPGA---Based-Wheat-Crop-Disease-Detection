@@ -1,0 +1,6 @@
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
+export default function ConfidenceChart({probabilities}){
+  const data=Array.isArray(probabilities)?probabilities.map(item=>({name:item.class_name||item.label||'Class',probability:Number(item.probability??item.score??0)*((Number(item.probability??item.score??0)<=1)?100:1)})):[]
+  if(!data.length)return <div className="chart-empty"><div className="chart-empty-icon">—</div><b>Probability data unavailable</b><span>Class probabilities will appear here after a successful model response.</span></div>
+  return <div className="chart-box"><ResponsiveContainer width="100%" height={250}><BarChart data={data} layout="vertical" margin={{left:8,right:24,top:4,bottom:4}}><CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e9eee8"/><XAxis type="number" domain={[0,100]} tickFormatter={v=>`${v}%`} axisLine={false} tickLine={false} tick={{fill:'#829087',fontSize:11}}/><YAxis type="category" dataKey="name" width={112} axisLine={false} tickLine={false} tick={{fill:'#43574a',fontSize:11}}/><Tooltip formatter={v=>[`${Number(v).toFixed(1)}%`,'Probability']} contentStyle={{border:'1px solid #e4e9e2',borderRadius:12,fontSize:12}}/><Bar dataKey="probability" fill="#527b55" radius={[0,6,6,0]} barSize={18}/></BarChart></ResponsiveContainer></div>
+}
